@@ -1,0 +1,72 @@
+# ONI v6.1 - Onihand Edition
+# ============================================================
+
+# Core Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Async & Concurrency
+aiofiles>=23.2.0
+aiohttp>=3.9.0
+
+# Computer Vision
+opencv-python-headless>=4.9.0
+pytesseract>=0.3.10
+pillow>=10.2.0
+numpy>=1.26.0
+ultralytics>=8.0.0
+supervision>=0.18.0
+easyocr>=1.7.0
+torch>=2.0.0
+
+# Screen Capture
+mss>=9.0.0
+
+# Input Control & Window Management
+pyautogui>=0.9.54
+pygetwindow>=0.0.9
+pywinauto>=0.6.8  # Required for /api/ui-tree and ui_tree_click fallback
+pywin32>=306      # Required for /api/active-window (win32gui, win32process)
+psutil>=5.9.0     # Required for /api/active-window (process info)
+
+# Memory & Storage
+sqlite-utils>=3.36  # CognitiveMemoryService + EmbeddingsService
+sentence-transformers>=2.2.0 # EmbeddingsService
+
+# Text Processing
+rapidfuzz>=3.6.0
+
+# Monitoring & Logging
+structlog>=24.1.0
+
+# Utilities
+python-dotenv>=1.0.0
+tenacity>=8.2.0
+
+# WebSocket
+websockets>=12.0
+
+# HTTP Client (for LLM APIs)
+httpx>=0.27.0
+litellm>=1.0.0
+
+# OpenAI API (for vision grounding)
+openai>=1.10.0
+
+# Google Gemini Vision (for REAL visual perception of screenshots)
+google-generativeai>=0.3.0
+google-auth>=2.25.0
+
+# ============================================================
+# ONI v6.0 Optional Dependencies:
+# ============================================================
+# Semantic Memory Search (recommended):
+# pip install sentence-transformers  # EmbeddingsService semantic search
+# pip install chromadb               # Vector database alternative
+
+# Advanced Features:
+# pip install llama-cpp-python       # Local LLM inference
+# pip install easyocr paddleocr      # Advanced multi-language OCR
+# pip install redis                  # Distributed rate limiting

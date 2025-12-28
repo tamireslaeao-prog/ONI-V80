@@ -1,0 +1,125 @@
+{
+    "meta": {
+        "created_at": "2025-12-27T03:57:37-03:00",
+        "updated_at": "2025-12-27T23:31:00-03:00",
+        "version": "6.3",
+        "description": "Persistent memory of lessons learned, constraints, and bugs identified during AGENTIC sessions."
+    },
+    "system_facts": {
+        "os": "windows",
+        "monitors": "Dual Setup (Primary Left)",
+        "screen_resolution": "1920x1080 (Primary)"
+    },
+    "project_context": {
+        "project_name": "ONI v6.3 - UIA + Drag + Diff Edition",
+        "server_url": "http://localhost:8000"
+    },
+    "known_issues": [
+        {
+            "id": "ERR_SEQ_DRAG_FAIL",
+            "component": "API /seq endpoint",
+            "symptom": "Drag commands within a sequence string are ignored or parsed incorrectly.",
+            "root_cause": "Legacy parsing logic in running server instance (patch pending restart).",
+            "workaround": "Use new /api/drag endpoint with startX, startY, endX, endY parameters.",
+            "status": "RESOLVED - New /api/drag endpoint added"
+        },
+        {
+            "id": "ERR_WIN_FOCUS",
+            "component": "Windows Focus Management",
+            "symptom": "Applications do not reliably come to foreground.",
+            "workaround": "Use /api/ui-elements or /api/active-window to verify focus before actions.",
+            "status": "Mitigated"
+        }
+    ],
+    "proven_strategies": [
+        {
+            "scenario": "Complex Drawing Automation",
+            "strategy": "Atomic API Execution with /api/drag",
+            "description": "Use /api/drag endpoint with startX, startY, endX, endY for smooth line drawing."
+        },
+        {
+            "scenario": "Precise Button/Element Location",
+            "strategy": "Windows UI Automation (UIA)",
+            "description": "Use /api/ui-find?name=OK&click=true for 100% precise element location."
+        },
+        {
+            "scenario": "Screen State Verification",
+            "strategy": "Hybrid Visual Analysis",
+            "description": "Use /api/screen-analyze for OCR text + active_window."
+        },
+        {
+            "scenario": "Action Effect Verification",
+            "strategy": "Screenshot Diff",
+            "description": "Use /api/screen-diff to detect visual changes after actions."
+        }
+    ],
+    "successful_features": [
+        {
+            "feature": "/api/drag",
+            "added": "2025-12-27",
+            "params": "startX, startY, endX, endY, duration, steps",
+            "description": "Absolute coordinate drag for drawing curves and lines"
+        },
+        {
+            "feature": "/api/ui-elements",
+            "added": "2025-12-27",
+            "params": "window_title, control_type, max_depth, limit",
+            "description": "List all UI elements using Windows UI Automation (pywinauto)"
+        },
+        {
+            "feature": "/api/ui-find",
+            "added": "2025-12-27",
+            "params": "name, control_type, automation_id, click, exact_match",
+            "description": "Find specific UI element and optionally click it"
+        },
+        {
+            "feature": "/api/ui-click",
+            "added": "2025-12-27",
+            "params": "name, control_type, window_title",
+            "description": "Quick shortcut to find and click UI element"
+        },
+        {
+            "feature": "/api/screen-analyze",
+            "added": "2025-12-27",
+            "params": "step_name",
+            "description": "Hybrid analysis with OCR text, active window info"
+        },
+        {
+            "feature": "/api/screen-map",
+            "added": "2025-12-27",
+            "params": "step_name",
+            "description": "OCR-based element mapping with center_x, center_y"
+        },
+        {
+            "feature": "/api/screen-diff",
+            "added": "2025-12-27",
+            "params": "after_delay, threshold, min_area, before_path, save_diff",
+            "description": "Visual change detection using OpenCV"
+        },
+        {
+            "feature": "/api/clipboard",
+            "added": "2025-12-27",
+            "params": "format (auto/text/image/files)",
+            "description": "Read clipboard content with auto-detection"
+        },
+        {
+            "feature": "/api/clipboard/set",
+            "added": "2025-12-27",
+            "params": "text",
+            "description": "Write text to clipboard"
+        },
+        {
+            "feature": "/api/clipboard/clear",
+            "added": "2025-12-27",
+            "params": "-",
+            "description": "Clear clipboard contents"
+        },
+        {
+            "feature": "/api/validate-step",
+            "added": "2025-12-28",
+            "params": "step_name, expected_result, image_path, task_context",
+            "description": "Visual validation fallback using nvidia/nemotron-nano-12b-v2-vl via OpenRouter"
+        }
+    ]
+}
+```
